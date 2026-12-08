@@ -1,0 +1,52 @@
+main:
+  push:
+    - stages:
+        # 1. 编译 Go WASM 模块
+        - name: Build WASM
+          image: golang:1.27.4-trixie
+          script: |
+            set -eu
+
+            go version
+
+            mkdir -p vendor
+
+            cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" \
+              vendor/wasm_exec.js
+
+            GOOS=js GOARCH=wasm CGO_ENABLED=0 \
+              go build -mod=mod \
+              -trimpath \
+              -ldflags="-s -w" \
+              -o vendor/age.wasm .
+
+            ls -lh vendor/
+
+        # 2. 构建前端
+        - name: Build Frontend
+          image: node:24-bookworm
+          script: |
+            set -eu
+
+            node --version
+            npm --version
+
+            npm install -g pnpm@10
+
+            pnpm install --frozen-lockfile
+            pnpm run build
+
+            ls -lh dist/
+
+        # 3. 上传至EdgeOne
+       
+        - name: 部署到 EdgeOne Pages
+          image: node:20
+          timeout: 15m
+          imports:
+            - https://cnb.cool/altasci/altasci-secrets/-/blob/main/third-party-services.yml
+          script: |
+            set -eu
+            npx --yes edgeone pages deploy ./dist/ \
+              -n altasci-webecrypt \
+              -t "${EDGEONE_API_TOKEN}"

@@ -17,15 +17,43 @@ WebAssembly.instantiateStreaming(fetch(ageWasmUrl), go.importObject).then(
   },
 );
 
+// Display-only translations for the most common errors returned by the
+// WebAssembly module. Unknown messages are shown unchanged.
+const errorTranslations = [
+  [/incorrect passphrase/i, "密码错误。"],
+  [
+    /no identity matched any of the recipients/i,
+    "没有匹配的私钥，无法解密此内容。",
+  ],
+  [/failed to read header/i, "无法读取加密内容，请确认文件或文本未损坏。"],
+  [/failed to obtain reader/i, "解密失败，请检查密钥或密码是否正确。"],
+  [/malformed secret key/i, "私钥格式不正确。"],
+  [/malformed recipient/i, "收件人公钥格式不正确。"],
+  [/no recipients specified/i, "请至少填写一个收件人公钥。"],
+  [/invalid arguments/i, "参数无效，请刷新页面后重试。"],
+];
+
+const translateError = (message) => {
+  if (typeof message !== "string") return String(message);
+  const match = errorTranslations.find(([pattern]) => pattern.test(message));
+  return match ? match[1] : message;
+};
+
 const alert = (alertPlaceholder, message, type) => {
   const wrapper = document.createElement("div");
-  wrapper.innerHTML = [
-    `<div class="alert alert-${type} alert-dismissible" role="alert">`,
-    `   <div>${message}</div>`,
-    '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
-    "</div>",
-  ].join("");
+  wrapper.className = `alert alert-${type} alert-dismissible fade show`;
+  wrapper.setAttribute("role", "alert");
 
+  const text = document.createElement("div");
+  text.textContent = translateError(message);
+
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "btn-close";
+  close.setAttribute("data-bs-dismiss", "alert");
+  close.setAttribute("aria-label", "关闭");
+
+  wrapper.append(text, close);
   alertPlaceholder.append(wrapper);
 };
 
@@ -144,7 +172,7 @@ document.getElementById("encryptForm").addEventListener("submit", function (e) {
     const password = document.getElementById("password").value;
     const confirm = document.getElementById("passwordConfirm").value;
     if (password !== confirm) {
-      alert(errorBox, "Passwords do not match", "danger");
+      alert(errorBox, "两次输入的密码不一致。", "danger");
       return;
     }
     result = encryptWithPassword(password, message);
@@ -182,7 +210,7 @@ document
       password = document.getElementById("password-binary").value;
       const confirm = document.getElementById("passwordConfirm-binary").value;
       if (password !== confirm) {
-        alert(errorBox, "Passwords do not match", "danger");
+        alert(errorBox, "两次输入的密码不一致。", "danger");
         return;
       }
     } else {
@@ -190,7 +218,7 @@ document
     }
     const file = document.getElementById("filesEncrypt");
     if (file.files.length == 0) {
-      alert(errorBox, "Please select a file", "danger");
+      alert(errorBox, "请选择文件。", "danger");
       return;
     }
     for (const f of file.files) {
@@ -229,7 +257,7 @@ const updateDecryptMode = () => {
     identitiesField.required = false;
     decPasswordField.hidden = true;
     decPasswordField.required = false;
-    decryptSecretLabel.textContent = "Decryption secret";
+    decryptSecretLabel.textContent = "解密凭据";
     return;
   }
   decryptModeNote.hidden = true;
@@ -238,7 +266,7 @@ const updateDecryptMode = () => {
   identitiesField.required = !usePassword;
   decPasswordField.hidden = !usePassword;
   decPasswordField.required = usePassword;
-  decryptSecretLabel.textContent = usePassword ? "Password" : "Private keys";
+  decryptSecretLabel.textContent = usePassword ? "密码" : "私钥";
 };
 encryptedTextField.addEventListener("input", updateDecryptMode);
 updateDecryptMode();
@@ -276,11 +304,7 @@ const setDecryptBinaryMode = (usePassword) => {
   decPasswordBinaryField.hidden = usePassword !== true;
   decPasswordBinaryField.required = usePassword === true;
   decryptBinarySecretLabel.textContent =
-    usePassword === true
-      ? "Password"
-      : usePassword === false
-        ? "Private keys"
-        : "Decryption secret";
+    usePassword === true ? "密码" : usePassword === false ? "私钥" : "解密凭据";
 };
 
 filesDecryptField.addEventListener("change", function () {
@@ -308,7 +332,7 @@ document
     if (file.files.length == 0) {
       alert(
         document.getElementById("errorDecryptBinary"),
-        "Please select a file",
+        "请选择文件。",
         "danger",
       );
       return;

@@ -1,41 +1,99 @@
-# Age WASM [app](https://agewasm.marin-basic.com)
+# Age 工具箱
 
-A simple and secure online client-side Age key generator, encryption and decryption tool built using wasm
+一个基于 Go + WebAssembly 的纯前端 [Age](https://github.com/FiloSottile/age) 密钥生成、加密与解密工具。所有运算均在浏览器本地完成，没有后端，也不会上传任何数据。
 
-View online [here](https://agewasm.marin-basic.com)
+> 本项目基于 [MarinX/agewasm](https://github.com/MarinX/agewasm) 二次开发，新增密码加解密、抗量子密钥与中文界面。
 
-## Building
+## 功能
 
-You will need:
+- 生成 Age X25519 密钥，可选抗量子（hybrid）密钥
+- 使用公钥、私钥或密码加密、解密文本
+- 加密、解密文件（输出 `.age` 文件）
+- 粘贴密文后自动识别应使用密钥还是密码
+- 中文界面，响应式布局，支持生成可分享的收件人链接
 
-- [Go](https://go.dev/) and `wasm_exec.js` (included with Go)
-- [PNPM](https://pnpm.io/)
+## 在线体验
 
-Use the provided `Makefile` and execute `make build`.
+原项目在线版本：[agewasm.marin-basic.com](https://agewasm.marin-basic.com)（可能不包含本仓库新增功能）
 
-See `make help` for descriptions of other targets.
+预构建压缩包：[原项目 Releases](https://github.com/MarinX/agewasm/releases)
 
-The final static website will be placed in `dist/`
+问题反馈：[GitHub Issues](https://github.com/phil616/webencrypt/issues)
 
-## Usage
+## 技术栈
 
-Put the `dist` folder on your favorite web server server or open `index.html`.
-There is no binary to run :)
+- [Go](https://go.dev/) + WebAssembly，核心加密库 [filippo.io/age](https://github.com/FiloSottile/age)
+- [Vite](https://vitejs.dev/) + [Bootstrap 5](https://getbootstrap.com/) + Sass
+- 无需后端，构建产物为纯静态文件
 
----
+## 构建
 
-**Prebuilt files?**
+环境要求：
 
-You can grab a generated zip file on the [release page](https://github.com/MarinX/agewasm/releases).
+- Go 1.25 或更高版本
+- Node.js 18 或更高版本
+- [pnpm](https://pnpm.io/)
+- `make`（可选）
 
----
+使用 Makefile：
 
-## Developement
+```bash
+make build
+```
 
-You can run a developement Vite server with live-reload using `pnpm run dev` (this will not auto-rebuild the WASM).
+产物输出到 `dist/`。更多目标见 `make help`。
 
-Please format the source files before commiting with `pnpm run format`
+不使用 Make 时，可手动执行：
 
-## License
+```bash
+pnpm install
 
-This project is licensed under the MIT License. See the LICENSE file for the full license text.
+mkdir -p vendor
+cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" vendor/   # Go < 1.24 使用 misc/wasm
+
+GOOS=js GOARCH=wasm go build -mod=mod -o vendor/age.wasm
+pnpm run build
+```
+
+> pnpm 12 若提示 `ERR_PNPM_IGNORED_BUILDS`，请执行 `pnpm approve-builds` 并允许 `esbuild`。
+
+## 本地开发
+
+```bash
+pnpm run dev
+```
+
+开发服务器不会自动重新编译 WASM，修改 Go 代码后需重新执行 `make build-wasm`。
+
+提交前请格式化源码：
+
+```bash
+pnpm run format
+```
+
+## 部署
+
+将 `dist/` 目录部署到任意静态网站服务器的根目录即可。也可以使用：
+
+```bash
+pnpm run preview   # 本地预览构建产物
+make zip           # 打包为 agewasm.zip
+```
+
+## 项目结构
+
+```
+src/          前端源码（HTML / JS / SCSS）
+*.go          Age WASM 核心逻辑
+vendor/       构建生成的 WASM 产物（已忽略）
+dist/         静态站点构建产物（已忽略）
+```
+
+## 致谢
+
+- 原作者：[Marin Basic](https://marin-basic.com)（[MarinX/agewasm](https://github.com/MarinX/agewasm)）
+- 加密实现：[filippo.io/age](https://github.com/FiloSottile/age)
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE) 开源，原始版权归 Copyright (c) 2022 Marin Basic 所有。

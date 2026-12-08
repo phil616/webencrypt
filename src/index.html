@@ -1,590 +1,642 @@
 <!doctype html>
-<html>
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
-      title="Age Tool - Online Age Key Generator Encryption Decryption Tool"
-    />
-    <meta
       name="description"
-      content="A simple and secure online client-side Age key generator, encryption and decryption tool."
+      content="一个简单安全的在线 Age 密钥生成、加密与解密工具，所有运算均在浏览器本地完成。"
     />
     <meta name="author" content="Marin Basic (marin-basic.com)" />
 
-    <title>
-      Age Tool - Online Age Key Generator Encryption Decryption Tool
-    </title>
+    <title>Age 工具 - 在线 Age 密钥生成、加密与解密工具</title>
 
+    <link rel="icon" href="/favicon.ico" />
     <script type="module" src="./main.js"></script>
   </head>
 
   <body spellcheck="false">
-    <main>
-      <section class="text-center container">
-        <div class="row py-lg-5">
-          <div class="col-lg-8 col-md-8 mx-auto">
-            <h1 class="fw-light">Age Tool</h1>
-            <p class="text-muted">
-              A simple and secure online client-side Age key generator,
-              encryption and decryption tool.
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./" aria-label="Age 工具首页">
+          <svg
+            class="brand-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="10" width="16" height="10" rx="2.5"></rect>
+            <path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path>
+            <circle
+              cx="12"
+              cy="15"
+              r="1.2"
+              fill="currentColor"
+              stroke="none"
+            ></circle>
+          </svg>
+          <span>Age 工具</span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="header-context">本地加密 · 数据不离开浏览器</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="shell">
+        <section class="sheet">
+          <div class="page-intro">
+            <h1>在线 Age 加密工具</h1>
+            <p>
+              在浏览器本地生成 Age
+              密钥，并加密或解密文本与文件。所有操作都在你的设备上完成，不会上传任何数据。
             </p>
-            <p></p>
           </div>
-        </div>
-      </section>
 
-      <div class="container">
-        <div class="row">
-          <div class="col">
-            <ul class="nav nav-tabs" id="myTab" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link active"
-                  id="keys-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#keys-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="keys-tab-pane"
-                  aria-selected="true"
-                >
-                  Keys
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link"
-                  id="encrypt-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#encrypt-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="encrypt-tab-pane"
-                  aria-selected="false"
-                >
-                  Encrypt
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link"
-                  id="encrypt-binary-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#encrypt-binary-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="encrypt-binary-tab-pane"
-                  aria-selected="false"
-                >
-                  Encrypt Binary
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link"
-                  id="decrypt-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#decrypt-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="decrypt-tab-pane"
-                  aria-selected="false"
-                >
-                  Decrypt
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link"
-                  id="decrypt-binary-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#decrypt-binary-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="decrypt-binary-tab-pane"
-                  aria-selected="false"
-                >
-                  Decrypt Binary
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link"
-                  id="about-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#about-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="about-tab-pane"
-                  aria-selected="false"
-                >
-                  About
-                </button>
-              </li>
-            </ul>
-            <div class="tab-content" id="myTabContent">
-              <div
-                class="tab-pane show active"
-                id="keys-tab-pane"
-                role="tabpanel"
-                aria-labelledby="keys-tab"
-                tabindex="0"
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="keys-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#keys-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="keys-tab-pane"
+                aria-selected="true"
               >
-                <form id="generateKeysForm">
-                  <div class="card mb-3">
-                    <div class="card-header">Private key</div>
-                    <div class="card-body">
-                      <textarea
-                        class="form-control message"
-                        rows="2"
-                        name="privkey"
-                        placeholder="Your private key will be generated here."
-                        id="privkey"
-                        readonly="readonly"
-                        onfocus="this.select()"
-                      ></textarea>
-                    </div>
-                  </div>
+                密钥
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="encrypt-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#encrypt-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="encrypt-tab-pane"
+                aria-selected="false"
+              >
+                文本加密
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="encrypt-binary-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#encrypt-binary-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="encrypt-binary-tab-pane"
+                aria-selected="false"
+              >
+                文件加密
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="decrypt-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#decrypt-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="decrypt-tab-pane"
+                aria-selected="false"
+              >
+                文本解密
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="decrypt-binary-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#decrypt-binary-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="decrypt-binary-tab-pane"
+                aria-selected="false"
+              >
+                文件解密
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="about-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#about-tab-pane"
+                type="button"
+                role="tab"
+                aria-controls="about-tab-pane"
+                aria-selected="false"
+              >
+                关于
+              </button>
+            </li>
+          </ul>
 
-                  <div class="card mb-3">
-                    <div class="card-header">
-                      Public key
-                      <a
-                        id="pubkey-share"
-                        title="Shareable link (supports multiple comma-separated keys)"
-                        class="text-decoration-none"
-                        target="_blank"
-                        hidden="true"
-                        >&nbsp;&#x1F517;</a
+          <div class="tab-content" id="myTabContent">
+            <div
+              class="tab-pane show active"
+              id="keys-tab-pane"
+              role="tabpanel"
+              aria-labelledby="keys-tab"
+              tabindex="0"
+            >
+              <form id="generateKeysForm">
+                <div class="card mb-3">
+                  <div class="card-header">私钥</div>
+                  <div class="card-body">
+                    <textarea
+                      class="form-control message"
+                      rows="2"
+                      name="privkey"
+                      placeholder="生成的私钥将显示在这里。"
+                      id="privkey"
+                      readonly="readonly"
+                      onfocus="this.select()"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div
+                    class="card-header d-flex justify-content-between align-items-center"
+                  >
+                    <span>公钥</span>
+                    <a
+                      id="pubkey-share"
+                      title="可分享链接（支持以逗号分隔的多个密钥）"
+                      class="text-decoration-none"
+                      target="_blank"
+                      hidden="true"
+                      >&nbsp;&#x1F517;</a
+                    >
+                  </div>
+                  <div class="card-body">
+                    <textarea
+                      class="form-control message"
+                      rows="2"
+                      name="pubkey"
+                      placeholder="生成的公钥将显示在这里。"
+                      id="pubkey"
+                      readonly="readonly"
+                      onfocus="this.select()"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="form-check mb-3">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="postQuantum"
+                    aria-describedby="postQuantumHelp"
+                  />
+                  <label class="form-check-label" for="postQuantum"
+                    >抗量子密钥</label
+                  >
+                  <div class="form-text" id="postQuantumHelp">
+                    需要 age 1.3.0
+                    或更高版本。同一条消息不能同时加密给抗量子收件人和经典收件人。
+                  </div>
+                </div>
+
+                <div id="errorKeys"></div>
+
+                <div class="d-grid m-2">
+                  <button
+                    type="submit"
+                    class="btn btn-primary wasm-init"
+                    disabled
+                  >
+                    生成密钥
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div
+              class="tab-pane"
+              id="encrypt-tab-pane"
+              role="tabpanel"
+              aria-labelledby="encrypt-tab"
+              tabindex="0"
+            >
+              <form id="encryptForm">
+                <div class="card mb-3">
+                  <div
+                    class="card-header d-flex justify-content-between align-items-center"
+                  >
+                    <span>收件人</span>
+                    <div class="btn-group btn-group-sm" role="group">
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="encMode"
+                        id="encModeKey"
+                        checked
+                      />
+                      <label class="btn btn-outline-secondary" for="encModeKey"
+                        >密钥</label
+                      >
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="encMode"
+                        id="encModePassword"
+                      />
+                      <label
+                        class="btn btn-outline-secondary"
+                        for="encModePassword"
+                        >密码</label
                       >
                     </div>
-                    <div class="card-body">
-                      <textarea
-                        class="form-control message"
-                        rows="2"
-                        name="pubkey"
-                        placeholder="Your public key will be generated here."
-                        id="pubkey"
-                        readonly="readonly"
-                        onfocus="this.select()"
-                      ></textarea>
-                    </div>
                   </div>
-
-                  <div class="form-check mb-3">
-                    <input
-                      type="checkbox"
-                      class="form-check-input"
-                      id="postQuantum"
-                      aria-describedby="postQuantumHelp"
-                    />
-                    <label class="form-check-label" for="postQuantum"
-                      >Post-quantum keys</label
-                    >
-                    <div class="form-text" id="postQuantumHelp">
-                      Requires age 1.3.0 or newer. A message cannot be encrypted
-                      to both post-quantum and classic recipients.
-                    </div>
-                  </div>
-
-                  <div id="errorKeys"></div>
-
-                  <div class="d-grid m-2">
-                    <button type="submit" class="btn btn-primary wasm-init" disabled>
-                      Generate Keys
-                    </button>
-                  </div>
-                </form>
-              </div>
-              <div
-                class="tab-pane"
-                id="encrypt-tab-pane"
-                role="tabpanel"
-                aria-labelledby="encrypt-tab"
-                tabindex="0"
-              >
-                <form id="encryptForm">
-                  <div class="card mb-3">
-                    <div
-                      class="card-header d-flex justify-content-between align-items-center"
-                    >
-                      <span>Recipients</span>
-                      <div class="btn-group btn-group-sm" role="group">
-                        <input
-                          type="radio"
-                          class="btn-check"
-                          name="encMode"
-                          id="encModeKey"
-                          checked
-                        />
-                        <label
-                          class="btn btn-outline-secondary"
-                          for="encModeKey"
-                          >Key</label
-                        >
-                        <input
-                          type="radio"
-                          class="btn-check"
-                          name="encMode"
-                          id="encModePassword"
-                        />
-                        <label
-                          class="btn btn-outline-secondary"
-                          for="encModePassword"
-                          >Password</label
-                        >
-                      </div>
-                    </div>
-                    <div class="card-body">
-                      <textarea
-                        class="form-control message"
-                        rows="2"
-                        name="recipients"
-                        placeholder="Recipient key or keys one per line"
-                        id="recipients"
-                        required
-                      ></textarea>
-                      <div id="passwordWrap" hidden>
-                        <input
-                          type="password"
-                          class="form-control mb-2"
-                          placeholder="Password"
-                          id="password"
-                        />
-                        <input
-                          type="password"
-                          class="form-control"
-                          placeholder="Confirm password"
-                          id="passwordConfirm"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="card mb-3">
-                    <div class="card-header">Message</div>
-                    <div class="card-body">
-                      <textarea
-                        class="form-control message"
-                        rows="2"
-                        name="message"
-                        placeholder="Message to encrypt"
-                        id="message"
-                        required
-                      ></textarea>
-                    </div>
-                  </div>
-
-                  <div class="card mb-3">
-                    <div class="card-header">Output</div>
-                    <div class="card-body">
-                      <textarea
-                        class="form-control message"
-                        rows="5"
-                        name="encryptedOutput"
-                        placeholder="Encrypted output will be generated here"
-                        id="encryptedOutput"
-                        readonly
-                        onfocus="this.select()"
-                      ></textarea>
-                    </div>
-                  </div>
-
-                  <div id="errorEncrypt"></div>
-
-                  <div class="d-grid m-2">
-                    <button type="submit" class="btn btn-primary wasm-init" disabled>
-                      Encrypt
-                    </button>
-                  </div>
-                </form>
-              </div>
-
-              <div
-                class="tab-pane"
-                id="encrypt-binary-tab-pane"
-                role="tabpanel"
-                aria-labelledby="encrypt-binary-tab"
-                tabindex="0"
-              >
-                <form id="encryptBinaryForm">
-                  <div class="card mb-3">
-                    <div
-                      class="card-header d-flex justify-content-between align-items-center"
-                    >
-                      <span>Recipients</span>
-                      <div class="btn-group btn-group-sm" role="group">
-                        <input
-                          type="radio"
-                          class="btn-check"
-                          name="encModeBinary"
-                          id="encModeKeyBinary"
-                          checked
-                        />
-                        <label
-                          class="btn btn-outline-secondary"
-                          for="encModeKeyBinary"
-                          >Key</label
-                        >
-                        <input
-                          type="radio"
-                          class="btn-check"
-                          name="encModeBinary"
-                          id="encModePasswordBinary"
-                        />
-                        <label
-                          class="btn btn-outline-secondary"
-                          for="encModePasswordBinary"
-                          >Password</label
-                        >
-                      </div>
-                    </div>
-                    <div class="card-body">
-                      <textarea
-                        class="form-control message"
-                        rows="2"
-                        name="recipients"
-                        placeholder="Recipient key or keys one per line"
-                        id="recipients-binary"
-                        required
-                      ></textarea>
-                      <div id="passwordWrapBinary" hidden>
-                        <input
-                          type="password"
-                          class="form-control mb-2"
-                          placeholder="Password"
-                          id="password-binary"
-                        />
-                        <input
-                          type="password"
-                          class="form-control"
-                          placeholder="Confirm password"
-                          id="passwordConfirm-binary"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="card mb-3">
-                    <div class="card-header">Files</div>
-                    <div class="card-body">
+                  <div class="card-body">
+                    <textarea
+                      class="form-control message"
+                      rows="2"
+                      name="recipients"
+                      placeholder="收件人公钥，每行一个"
+                      id="recipients"
+                      required
+                    ></textarea>
+                    <div id="passwordWrap" hidden>
                       <input
-                        type="file"
-                        class="form-control file"
-                        id="filesEncrypt"
-                        required
-                        multiple
+                        type="password"
+                        class="form-control mb-2"
+                        placeholder="密码"
+                        id="password"
                       />
-                    </div>
-                  </div>
-
-                  <div class="card mb-3">
-                    <div class="card-header">Output</div>
-                    <div class="card-body">
-                      <p>The encrypted files will be downloaded</p>
-                    </div>
-                  </div>
-
-                  <div id="errorEncryptBinary"></div>
-
-                  <div class="d-grid m-2">
-                    <button type="submit" class="btn btn-primary wasm-init" disabled>
-                      <span
-                        class="spinner-border spinner-border-sm hide"
-                        role="status"
-                        aria-hidden="true"
-                        hidden
-                      ></span>
-                      <span class="sr-only">Encrypt Binary</span>
-                    </button>
-                  </div>
-                </form>
-              </div>
-
-              <div
-                class="tab-pane"
-                id="decrypt-tab-pane"
-                role="tabpanel"
-                aria-labelledby="decrypt-tab"
-                tabindex="0"
-              >
-                <form id="decryptForm">
-                  <div class="card mb-3">
-                    <div class="card-header" id="decryptSecretLabel">
-                      Decryption secret
-                    </div>
-                    <div class="card-body">
-                      <p class="text-muted mb-0" id="decryptModeNote">
-                        Paste your encrypted text and we'll figure out
-                        whether you need a key or a password.
-                      </p>
-                      <textarea
-                        class="form-control message"
-                        rows="2"
-                        name="identities"
-                        placeholder="Identitiy key or keys one per line"
-                        id="identities"
-                        hidden
-                      ></textarea>
                       <input
                         type="password"
                         class="form-control"
-                        placeholder="Password"
-                        id="decPassword"
-                        hidden
+                        placeholder="确认密码"
+                        id="passwordConfirm"
                       />
                     </div>
                   </div>
+                </div>
 
-                  <div class="card mb-3">
-                    <div class="card-header">Encrypted Text</div>
-                    <div class="card-body">
-                      <textarea
-                        class="form-control message"
-                        rows="5"
-                        name="encryptedText"
-                        placeholder="Paste here encrypted text"
-                        id="encryptedText"
-                        required
-                      ></textarea>
-                    </div>
+                <div class="card mb-3">
+                  <div class="card-header">消息</div>
+                  <div class="card-body">
+                    <textarea
+                      class="form-control message"
+                      rows="2"
+                      name="message"
+                      placeholder="待加密的文本"
+                      id="message"
+                      required
+                    ></textarea>
                   </div>
+                </div>
 
-                  <div class="card mb-3">
-                    <div class="card-header">Output</div>
-                    <div class="card-body">
-                      <textarea
-                        class="form-control message"
-                        rows="5"
-                        name="decryptedOutput"
-                        placeholder="Decrypted output will be generated here"
-                        id="decryptedOutput"
-                        readonly
-                        onfocus="this.select()"
-                      ></textarea>
-                    </div>
+                <div class="card mb-3">
+                  <div class="card-header">输出</div>
+                  <div class="card-body">
+                    <textarea
+                      class="form-control message"
+                      rows="5"
+                      name="encryptedOutput"
+                      placeholder="加密结果将显示在这里。"
+                      id="encryptedOutput"
+                      readonly
+                      onfocus="this.select()"
+                    ></textarea>
                   </div>
+                </div>
 
-                  <div id="errorDecrypt"></div>
+                <div id="errorEncrypt"></div>
 
-                  <div class="d-grid m-2">
-                    <button type="submit" class="btn btn-primary wasm-init" disabled>
-                      Decrypt
-                    </button>
-                  </div>
-                </form>
-              </div>
-
-              <div
-                class="tab-pane"
-                id="decrypt-binary-tab-pane"
-                role="tabpanel"
-                aria-labelledby="decrypt-binary-tab"
-                tabindex="0"
-              >
-                <form id="decryptBinaryForm">
-                  <div class="card mb-3">
-                    <div class="card-header" id="decryptBinarySecretLabel">
-                      Decryption secret
-                    </div>
-                    <div class="card-body">
-                      <p class="text-muted mb-0" id="decryptBinaryModeNote">
-                        Add your encrypted file and we'll figure out whether
-                        you need a key or a password.
-                      </p>
-                      <textarea
-                        class="form-control message"
-                        rows="2"
-                        name="identities-binary"
-                        placeholder="Identitiy key or keys one per line"
-                        id="identities-binary"
-                        hidden
-                      ></textarea>
-                      <input
-                        type="password"
-                        class="form-control"
-                        placeholder="Password"
-                        id="decPassword-binary"
-                        hidden
-                      />
-                    </div>
-                  </div>
-
-                  <div class="card mb-3">
-                    <div class="card-header">Encrypted Files</div>
-                    <div class="card-body">
-                      <input
-                        type="file"
-                        multiple
-                        class="form-control message"
-                        id="filesDecrypt"
-                        required
-                        multiple
-                      />
-                    </div>
-                  </div>
-
-                  <div class="card mb-3">
-                    <div class="card-header">Output</div>
-                    <div class="card-body">
-                      <p>The decrypted files will be downloaded</p>
-                    </div>
-                  </div>
-
-                  <div id="errorDecryptBinary"></div>
-
-                  <div class="d-grid m-2">
-                    <button type="submit" class="btn btn-primary wasm-init" disabled>
-                      <span
-                        class="spinner-border spinner-border-sm hide"
-                        role="status"
-                        aria-hidden="true"
-                        hidden
-                      ></span>
-                      <span class="sr-only">Decrypt Binary</span>
-                    </button>
-                  </div>
-                </form>
-              </div>
-              <div
-                class="tab-pane"
-                id="about-tab-pane"
-                role="tabpanel"
-                aria-labelledby="about-tab"
-                tabindex="0"
-              >
-                <p class="mt-2">
-                  This site provides a simple and easy-to-use open source Age
-                  tool for people to generate new Age keys online, encrypt or
-                  decrypt messages.
-                </p>
-
-                <p>
-                  Built using Go and WebAssembly. The Go library
-                  <a href="https://github.com/FiloSottile/age" target="_blank"
-                    >Age</a
+                <div class="d-grid m-2">
+                  <button
+                    type="submit"
+                    class="btn btn-primary wasm-init"
+                    disabled
                   >
-                  is wrapped in a WebAssembly module and all actions are done in
-                  browser.
-                </p>
+                    加密
+                  </button>
+                </div>
+              </form>
+            </div>
 
-                <strong
-                  >There is no backend or API calls. Everything is generated on
-                  client(browser) side</strong
+            <div
+              class="tab-pane"
+              id="encrypt-binary-tab-pane"
+              role="tabpanel"
+              aria-labelledby="encrypt-binary-tab"
+              tabindex="0"
+            >
+              <form id="encryptBinaryForm">
+                <div class="card mb-3">
+                  <div
+                    class="card-header d-flex justify-content-between align-items-center"
+                  >
+                    <span>收件人</span>
+                    <div class="btn-group btn-group-sm" role="group">
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="encModeBinary"
+                        id="encModeKeyBinary"
+                        checked
+                      />
+                      <label
+                        class="btn btn-outline-secondary"
+                        for="encModeKeyBinary"
+                        >密钥</label
+                      >
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="encModeBinary"
+                        id="encModePasswordBinary"
+                      />
+                      <label
+                        class="btn btn-outline-secondary"
+                        for="encModePasswordBinary"
+                        >密码</label
+                      >
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <textarea
+                      class="form-control message"
+                      rows="2"
+                      name="recipients"
+                      placeholder="收件人公钥，每行一个"
+                      id="recipients-binary"
+                      required
+                    ></textarea>
+                    <div id="passwordWrapBinary" hidden>
+                      <input
+                        type="password"
+                        class="form-control mb-2"
+                        placeholder="密码"
+                        id="password-binary"
+                      />
+                      <input
+                        type="password"
+                        class="form-control"
+                        placeholder="确认密码"
+                        id="passwordConfirm-binary"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="card-header">文件</div>
+                  <div class="card-body">
+                    <input
+                      type="file"
+                      class="form-control file"
+                      id="filesEncrypt"
+                      required
+                      multiple
+                    />
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="card-header">输出</div>
+                  <div class="card-body">
+                    <p class="mb-0">加密后的文件将自动下载。</p>
+                  </div>
+                </div>
+
+                <div id="errorEncryptBinary"></div>
+
+                <div class="d-grid m-2">
+                  <button
+                    type="submit"
+                    class="btn btn-primary wasm-init"
+                    disabled
+                  >
+                    <span
+                      class="spinner-border spinner-border-sm me-2"
+                      role="status"
+                      aria-hidden="true"
+                      hidden
+                    ></span>
+                    <span>加密文件</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div
+              class="tab-pane"
+              id="decrypt-tab-pane"
+              role="tabpanel"
+              aria-labelledby="decrypt-tab"
+              tabindex="0"
+            >
+              <form id="decryptForm">
+                <div class="card mb-3">
+                  <div class="card-header" id="decryptSecretLabel">
+                    解密凭据
+                  </div>
+                  <div class="card-body">
+                    <p class="text-muted mb-0" id="decryptModeNote">
+                      粘贴加密文本，我们会自动判断你需要使用密钥还是密码。
+                    </p>
+                    <textarea
+                      class="form-control message"
+                      rows="2"
+                      name="identities"
+                      placeholder="私钥（身份密钥），每行一个"
+                      id="identities"
+                      hidden
+                    ></textarea>
+                    <input
+                      type="password"
+                      class="form-control"
+                      placeholder="密码"
+                      id="decPassword"
+                      hidden
+                    />
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="card-header">加密文本</div>
+                  <div class="card-body">
+                    <textarea
+                      class="form-control message"
+                      rows="5"
+                      name="encryptedText"
+                      placeholder="在此粘贴加密文本"
+                      id="encryptedText"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="card-header">输出</div>
+                  <div class="card-body">
+                    <textarea
+                      class="form-control message"
+                      rows="5"
+                      name="decryptedOutput"
+                      placeholder="解密结果将显示在这里。"
+                      id="decryptedOutput"
+                      readonly
+                      onfocus="this.select()"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div id="errorDecrypt"></div>
+
+                <div class="d-grid m-2">
+                  <button
+                    type="submit"
+                    class="btn btn-primary wasm-init"
+                    disabled
+                  >
+                    解密
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div
+              class="tab-pane"
+              id="decrypt-binary-tab-pane"
+              role="tabpanel"
+              aria-labelledby="decrypt-binary-tab"
+              tabindex="0"
+            >
+              <form id="decryptBinaryForm">
+                <div class="card mb-3">
+                  <div class="card-header" id="decryptBinarySecretLabel">
+                    解密凭据
+                  </div>
+                  <div class="card-body">
+                    <p class="text-muted mb-0" id="decryptBinaryModeNote">
+                      选择加密文件，我们会自动判断你需要使用密钥还是密码。
+                    </p>
+                    <textarea
+                      class="form-control message"
+                      rows="2"
+                      name="identities-binary"
+                      placeholder="私钥（身份密钥），每行一个"
+                      id="identities-binary"
+                      hidden
+                    ></textarea>
+                    <input
+                      type="password"
+                      class="form-control"
+                      placeholder="密码"
+                      id="decPassword-binary"
+                      hidden
+                    />
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="card-header">加密文件</div>
+                  <div class="card-body">
+                    <input
+                      type="file"
+                      multiple
+                      class="form-control message"
+                      id="filesDecrypt"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="card-header">输出</div>
+                  <div class="card-body">
+                    <p class="mb-0">解密后的文件将自动下载。</p>
+                  </div>
+                </div>
+
+                <div id="errorDecryptBinary"></div>
+
+                <div class="d-grid m-2">
+                  <button
+                    type="submit"
+                    class="btn btn-primary wasm-init"
+                    disabled
+                  >
+                    <span
+                      class="spinner-border spinner-border-sm me-2"
+                      role="status"
+                      aria-hidden="true"
+                      hidden
+                    ></span>
+                    <span>解密文件</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div
+              class="tab-pane"
+              id="about-tab-pane"
+              role="tabpanel"
+              aria-labelledby="about-tab"
+              tabindex="0"
+            >
+              <p class="mt-2">
+                本站提供简单易用的开源 Age 工具，你可以在线生成 Age
+                密钥，并加密或解密文本和文件。
+              </p>
+
+              <p>
+                本站基于 Go 与 WebAssembly 构建：Go 库
+                <a href="https://github.com/FiloSottile/age" target="_blank"
+                  >Age</a
                 >
+                被封装为 WebAssembly 模块，所有操作都在浏览器中完成。
+              </p>
 
-                <p>
-                  This site is Open Source and the source code is available on
-                  <a href="https://github.com/MarinX/agewasm" target="_blank"
-                    >GitHub</a
-                  >.
-                </p>
-              </div>
+              <strong
+                >没有后端，也没有任何 API
+                调用。所有内容都在客户端（浏览器）生成。</strong
+              >
+
+              <p>
+                本站开源，源代码可在
+                <a href="https://github.com/MarinX/agewasm" target="_blank"
+                  >GitHub</a
+                >
+                上查看。
+              </p>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>所有加解密操作均在浏览器本地完成</span>
+        <span>
+          <a
+            href="https://github.com/MarinX/agewasm"
+            target="_blank"
+            rel="noreferrer"
+            >开源项目 · MIT 许可证</a
+          >
+        </span>
+      </div>
+    </footer>
   </body>
 </html>
