@@ -1,5 +1,9 @@
 # Age 工具箱
 
+![AltasCI Production Sync](https://img.shields.io/badge/AltasCI-Production%20Sync-007ec6?style=flat&labelColor=555555) 
+
+> AltasCI Production Sync表示这是一个生产开源项目，生产代码和开源代码保存同步，供第三方审计，但受限于CS证书的安全性，项目的部分产物（二进制，Docker镜像和编译产物等）无法提供签名和一致性保障。
+
 一个基于 Go + WebAssembly 的纯前端 [Age](https://github.com/FiloSottile/age) 密钥生成、加密与解密工具。所有运算均在浏览器本地完成，没有后端，也不会上传任何数据。
 
 > 本项目基于 [MarinX/agewasm](https://github.com/MarinX/agewasm) 二次开发，新增密码加解密、抗量子密钥与中文界面。
