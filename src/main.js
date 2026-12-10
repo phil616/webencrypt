@@ -1,6 +1,7 @@
 import "./bootstrap-custom.scss";
 
 import "bootstrap";
+import "./toolkit.js";
 
 import "../vendor/wasm_exec.js";
 import ageWasmUrl from "../vendor/age.wasm?url";

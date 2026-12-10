@@ -50,14 +50,19 @@
       <div class="shell">
         <section class="sheet">
           <div class="page-intro">
-            <h1>在线 Age 加密工具</h1>
+            <h1>Age 与 AltasCI 密码学工具箱</h1>
             <p>
               在浏览器本地生成 Age
-              密钥，并加密或解密文本与文件。所有操作都在你的设备上完成，不会上传任何数据。
+              密钥、加解密文本与文件，或使用密码学工具箱派生密钥、计算摘要和验证证书。
             </p>
           </div>
 
-          <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <ul
+            class="nav nav-tabs"
+            id="myTab"
+            role="tablist"
+            aria-label="工具导航"
+          >
             <li class="nav-item" role="presentation">
               <button
                 class="nav-link active"
@@ -131,6 +136,20 @@
             <li class="nav-item" role="presentation">
               <button
                 class="nav-link"
+                id="toolkit-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#toolkit-pane"
+                type="button"
+                role="tab"
+                aria-controls="toolkit-pane"
+                aria-selected="false"
+              >
+                密码学工具箱
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
                 id="about-tab"
                 data-bs-toggle="tab"
                 data-bs-target="#about-tab-pane"
@@ -153,53 +172,58 @@
               tabindex="0"
             >
               <form id="generateKeysForm">
-                <div class="card mb-3">
-                  <div class="card-header">私钥</div>
-                  <div class="card-body">
-                    <textarea
-                      class="form-control message"
-                      rows="2"
-                      name="privkey"
-                      placeholder="生成的私钥将显示在这里。"
-                      id="privkey"
-                      readonly="readonly"
-                      onfocus="this.select()"
-                    ></textarea>
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-6">
+                    <div class="card h-100">
+                      <label class="card-header" for="privkey">私钥</label>
+                      <div class="card-body">
+                        <textarea
+                          class="form-control message"
+                          rows="2"
+                          name="privkey"
+                          placeholder="生成的私钥将显示在这里。"
+                          id="privkey"
+                          readonly="readonly"
+                          onfocus="this.select()"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="card h-100">
+                      <div
+                        class="card-header d-flex justify-content-between align-items-center"
+                      >
+                        <label for="pubkey">公钥</label>
+                        <a
+                          id="pubkey-share"
+                          title="可分享链接（支持以逗号分隔的多个密钥）"
+                          class="text-decoration-none"
+                          target="_blank"
+                          hidden="true"
+                          >分享公钥</a
+                        >
+                      </div>
+                      <div class="card-body">
+                        <textarea
+                          class="form-control message"
+                          rows="2"
+                          name="pubkey"
+                          placeholder="生成的公钥将显示在这里。"
+                          id="pubkey"
+                          readonly="readonly"
+                          onfocus="this.select()"
+                        ></textarea>
+                      </div>
+                    </div>
                   </div>
                 </div>
-
-                <div class="card mb-3">
-                  <div
-                    class="card-header d-flex justify-content-between align-items-center"
-                  >
-                    <span>公钥</span>
-                    <a
-                      id="pubkey-share"
-                      title="可分享链接（支持以逗号分隔的多个密钥）"
-                      class="text-decoration-none"
-                      target="_blank"
-                      hidden="true"
-                      >&nbsp;&#x1F517;</a
-                    >
-                  </div>
-                  <div class="card-body">
-                    <textarea
-                      class="form-control message"
-                      rows="2"
-                      name="pubkey"
-                      placeholder="生成的公钥将显示在这里。"
-                      id="pubkey"
-                      readonly="readonly"
-                      onfocus="this.select()"
-                    ></textarea>
-                  </div>
-                </div>
-
-                <div class="form-check mb-3">
+                <div class="form-check form-switch mb-3">
                   <input
                     type="checkbox"
                     class="form-check-input"
                     id="postQuantum"
+                    role="switch"
                     aria-describedby="postQuantumHelp"
                   />
                   <label class="form-check-label" for="postQuantum"
@@ -213,7 +237,7 @@
 
                 <div id="errorKeys"></div>
 
-                <div class="d-grid m-2">
+                <div class="d-grid mt-3">
                   <button
                     type="submit"
                     class="btn btn-primary wasm-init"
@@ -319,7 +343,7 @@
 
                 <div id="errorEncrypt"></div>
 
-                <div class="d-grid m-2">
+                <div class="d-grid mt-3">
                   <button
                     type="submit"
                     class="btn btn-primary wasm-init"
@@ -418,7 +442,7 @@
 
                 <div id="errorEncryptBinary"></div>
 
-                <div class="d-grid m-2">
+                <div class="d-grid mt-3">
                   <button
                     type="submit"
                     class="btn btn-primary wasm-init"
@@ -501,7 +525,7 @@
 
                 <div id="errorDecrypt"></div>
 
-                <div class="d-grid m-2">
+                <div class="d-grid mt-3">
                   <button
                     type="submit"
                     class="btn btn-primary wasm-init"
@@ -569,7 +593,7 @@
 
                 <div id="errorDecryptBinary"></div>
 
-                <div class="d-grid m-2">
+                <div class="d-grid mt-3">
                   <button
                     type="submit"
                     class="btn btn-primary wasm-init"
@@ -583,6 +607,197 @@
                     ></span>
                     <span>解密文件</span>
                   </button>
+                </div>
+              </form>
+            </div>
+
+            <div
+              class="tab-pane"
+              id="toolkit-pane"
+              role="tabpanel"
+              aria-labelledby="toolkit-tab"
+              tabindex="0"
+            >
+              <form id="toolkit-form" autocomplete="off">
+                <label class="form-label" for="tk-operation">密码学操作</label>
+                <select class="form-select mb-3" id="tk-operation">
+                  <option value="hkdf">子密钥派生 · HKDF-SHA256</option>
+                  <option value="password">口令派生 · PBKDF2</option>
+                  <option value="digest">文本摘要</option>
+                  <option value="random">随机字节</option>
+                  <option value="inspect">X.509 证书详情与指纹</option>
+                  <option value="verify">X.509 证书链验证</option>
+                </select>
+                <fieldset data-tools="hkdf">
+                  <label class="form-label" for="tk-master"
+                    >32 字节主密钥</label
+                  >
+                  <input
+                    class="form-control"
+                    aria-describedby="tk-master-help"
+                    id="tk-master"
+                    type="password"
+                    required
+                  />
+                  <div class="form-text mb-3" id="tk-master-help">
+                    支持 Hex、0x Hex、冒号 Hex、标准 Base64 和 Python bytes。
+                  </div>
+                  <label class="form-label" for="tk-domain">派生域</label>
+                  <input
+                    class="form-control mb-3"
+                    id="tk-domain"
+                    placeholder="infra/altasci_db_core/admin"
+                    required
+                  />
+                  <label class="form-label" for="tk-salt">Salt（可选）</label>
+                  <input
+                    class="form-control mb-2"
+                    id="tk-salt"
+                    placeholder="留空使用协议默认值，或输入 hex:… / text:…"
+                  />
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary mb-3"
+                    id="tk-demo"
+                  >
+                    填入公开样例
+                  </button>
+                </fieldset>
+                <fieldset data-tools="password" hidden disabled>
+                  <label class="form-label" for="tk-pass">主口令</label>
+                  <input
+                    class="form-control mb-3"
+                    id="tk-pass"
+                    type="password"
+                    required
+                  />
+                  <label class="form-label" for="tk-password-salt"
+                    >16 字节 Salt（Hex）</label
+                  >
+                  <div class="input-group">
+                    <input
+                      class="form-control"
+                      id="tk-password-salt"
+                      aria-describedby="tk-password-help"
+                      required
+                    />
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="tk-generate-salt"
+                      type="button"
+                    >
+                      生成 Salt
+                    </button>
+                  </div>
+                  <div class="form-text mb-3" id="tk-password-help">
+                    PBKDF2-HMAC-SHA256 迭代 600,000 次，输出 32 字节
+                    Base64。请保存 Salt，恢复时需使用相同值。
+                  </div>
+                </fieldset>
+                <fieldset data-tools="digest" hidden disabled>
+                  <label class="form-label" for="tk-hash">摘要算法</label>
+                  <select class="form-select mb-3" id="tk-hash">
+                    <option>SHA-256</option>
+                    <option>SHA-512</option>
+                  </select>
+                  <label class="form-label" for="tk-text">UTF-8 文本</label>
+                  <textarea
+                    class="form-control mb-3"
+                    id="tk-text"
+                    rows="4"
+                  ></textarea>
+                </fieldset>
+                <fieldset data-tools="hkdf random">
+                  <div class="row gx-3">
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label" for="tk-length">输出长度</label>
+                      <select class="form-select mb-3" id="tk-length">
+                        <option value="16">16 字节</option>
+                        <option value="24">24 字节</option>
+                        <option value="32" selected>32 字节</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label" for="tk-format">输出编码</label>
+                      <select class="form-select mb-3" id="tk-format">
+                        <option value="hex">Hex</option>
+                        <option value="base64">Base64</option>
+                        <option value="colon">冒号 Hex</option>
+                      </select>
+                    </div>
+                  </div>
+                </fieldset>
+                <fieldset data-tools="inspect verify" hidden disabled>
+                  <label class="form-label" for="tk-chain"
+                    >证书链 PEM（目标证书在前，中间证书依次附后）</label
+                  >
+                  <textarea
+                    class="form-control mb-3"
+                    id="tk-chain"
+                    rows="5"
+                    required
+                  ></textarea>
+                </fieldset>
+                <fieldset data-tools="verify" hidden disabled>
+                  <label class="form-label" for="tk-roots"
+                    >可信根证书 PEM</label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="tk-roots"
+                    rows="4"
+                    required
+                  ></textarea>
+                  <div class="form-text mb-3">
+                    请从独立可信来源取得根证书。按当前时间验证证书链，不检查主机名或吊销状态。
+                  </div>
+                </fieldset>
+                <p class="form-text" id="tk-memory">
+                  浏览器无法锁定内存或禁止系统换页。
+                </p>
+                <div class="d-flex gap-2 mb-3">
+                  <button class="btn btn-primary" id="tk-submit" type="submit">
+                    派生子密钥
+                  </button>
+                  <button class="btn btn-outline-secondary" type="reset">
+                    清空
+                  </button>
+                </div>
+                <div role="status" aria-atomic="true" id="tk-status"></div>
+                <div id="tk-output" class="card" hidden>
+                  <div class="card-header d-flex">
+                    <label for="tk-result">结果</label>
+                    <div
+                      class="btn-group btn-group-sm"
+                      role="group"
+                      aria-label="结果操作"
+                    >
+                      <button
+                        class="btn btn-outline-secondary"
+                        id="tk-reveal"
+                        aria-controls="tk-result"
+                        aria-expanded="false"
+                        type="button"
+                      >
+                        显示结果
+                      </button>
+                      <button
+                        class="btn btn-outline-secondary"
+                        id="tk-copy"
+                        type="button"
+                      >
+                        复制结果
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-body" id="tk-result-body" hidden>
+                    <textarea
+                      class="form-control message"
+                      id="tk-result"
+                      readonly
+                      rows="4"
+                    ></textarea>
+                  </div>
                 </div>
               </form>
             </div>

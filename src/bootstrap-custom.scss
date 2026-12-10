@@ -440,6 +440,17 @@ textarea.message[readonly] {
   font-size: 0.75rem;
 }
 
+.tool-status {
+  --bs-alert-bg: #fafafa;
+  --bs-alert-border-color: var(--color-border-soft);
+  --bs-alert-color: var(--color-text-muted);
+}
+
+#tk-output .card-header:has(+ [hidden]) {
+  border-bottom: 0;
+  border-radius: inherit;
+}
+
 /* --------------------------------------------------------- misc / links */
 
 a {
@@ -531,7 +542,7 @@ a:hover {
   }
 
   .nav-tabs .nav-link {
-    padding: 8px 10px;
+    padding: 12px 10px;
     font-size: 13px;
   }
 }
